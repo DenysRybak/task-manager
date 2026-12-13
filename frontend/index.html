@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Task Manager</h1>
+            <p>Система управління завданнями</p>
+        </header>
+
+        <section class="task-form">
+            <h2>Нове завдання</h2>
+
+            <input type="text" id="taskTitle" placeholder="Назва завдання">
+
+            <textarea id="taskDescription"
+                placeholder="Опис завдання"></textarea>
+
+            <button onclick="createTask()">Додати завдання</button>
+        </section>
+
+        <section class="category-form">
+            <h2>Категорії</h2>
+
+            <input type="text" id="categoryName"
+                placeholder="Назва категорії">
+
+            <button onclick="createCategory()">Додати категорію</button>
+
+            <div id="categoriesList"></div>
+        </section>
+
+        <section class="tasks-section">
+            <h2>Список завдань</h2>
+            <div id="tasksList"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
