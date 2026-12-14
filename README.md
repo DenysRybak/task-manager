@@ -33,15 +33,27 @@ Task Manager is a web application for managing tasks and categories.
 | PUT | /tasks/{task_id} | Update a task |
 | DELETE | /tasks/{task_id} | Delete a task |
 
-### Categories
+### Weather
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | /categories/ | Get all categories |
-| POST | /categories/ | Create a category |
-| GET | /categories/{category_id} | Get a category |
-| PUT | /categories/{category_id} | Update a category |
-| DELETE | /categories/{category_id} | Delete a category |
+| GET | /weather/ | Get current weather in Lviv |
+
+### Service Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /version | Get application version and Git commit hash |
+
+## Authentication
+
+All functional API endpoints require an API key.
+
+Pass the key in the `X-API-Key` HTTP header.
+Requests with a missing or invalid key return `401 Unauthorized`.
+
+The `/version` endpoint is public.
+
 
 ## Running locally
 
