@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "";
 
 // Отримання API-ключа
 let API_KEY = sessionStorage.getItem("api_key");
