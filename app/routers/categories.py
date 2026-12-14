@@ -4,8 +4,13 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models import Category
 from pydantic import BaseModel
+from app.auth import verify_api_key
 
-router = APIRouter(prefix="/categories", tags=["Categories"])
+router = APIRouter(
+    prefix="/categories",
+    tags=["Categories"],
+    dependencies=[Depends(verify_api_key)]
+)
 
 
 class CategoryCreate(BaseModel):

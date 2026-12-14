@@ -1,5 +1,36 @@
 const API_URL = "http://127.0.0.1:8000";
 
+// Отримання API-ключа
+let API_KEY = sessionStorage.getItem("api_key");
+
+if (!API_KEY) {
+    API_KEY = prompt("Введіть API-ключ:");
+
+    if (API_KEY) {
+        sessionStorage.setItem("api_key", API_KEY);
+    }
+}
+
+// Спільна функція для API-запитів
+async function apiFetch(url, options = {}) {
+    const headers = {
+        ...(options.headers || {}),
+        "X-API-Key": API_KEY
+    };
+
+    const response = await fetch(url, {
+        ...options,
+        headers
+    });
+
+    if (response.status === 401) {
+        sessionStorage.removeItem("api_key");
+        alert("Неправильний API-ключ! Оновіть сторінку та введіть правильний.");
+    }
+
+    return response;
+}
+
 // Завантаження завдань та категорій
 document.addEventListener("DOMContentLoaded", () => {
     addCategorySelector();
@@ -22,7 +53,12 @@ function addCategorySelector() {
 // Завантаження завдань
 async function loadTasks() {
     try {
-        const response = await fetch(`${API_URL}/tasks/`);
+        const response = await apiFetch(`${API_URL}/tasks/`);
+
+        if (!response.ok) {
+            throw new Error("Не вдалося завантажити завдання");
+        }
+
         const tasks = await response.json();
 
         const list = document.getElementById("tasksList");
@@ -57,8 +93,13 @@ async function loadTasks() {
 
             deleteButton.onclick = () => deleteTask(task.id);
 
-            item.append(title, description, status,
-                completeButton, deleteButton);
+            item.append(
+                title,
+                description,
+                status,
+                completeButton,
+                deleteButton
+            );
 
             list.appendChild(item);
         });
@@ -80,7 +121,7 @@ async function createTask() {
     }
 
     try {
-        const response = await fetch(`${API_URL}/tasks/`, {
+        const response = await apiFetch(`${API_URL}/tasks/`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -106,10 +147,10 @@ async function createTask() {
     }
 }
 
-// Редагування статусу завдання
+// Зміна статусу завдання
 async function toggleTask(task) {
     try {
-        const response = await fetch(`${API_URL}/tasks/${task.id}`, {
+        const response = await apiFetch(`${API_URL}/tasks/${task.id}`, {
             method: "PUT",
             headers: {
                 "Content-Type": "application/json"
@@ -135,7 +176,7 @@ async function deleteTask(id) {
     if (!confirm("Видалити це завдання?")) return;
 
     try {
-        const response = await fetch(`${API_URL}/tasks/${id}`, {
+        const response = await apiFetch(`${API_URL}/tasks/${id}`, {
             method: "DELETE"
         });
 
@@ -153,7 +194,12 @@ async function deleteTask(id) {
 // Завантаження категорій
 async function loadCategories() {
     try {
-        const response = await fetch(`${API_URL}/categories/`);
+        const response = await apiFetch(`${API_URL}/categories/`);
+
+        if (!response.ok) {
+            throw new Error("Не вдалося завантажити категорії");
+        }
+
         const categories = await response.json();
 
         const list = document.getElementById("categoriesList");
@@ -191,7 +237,7 @@ async function createCategory() {
     }
 
     try {
-        const response = await fetch(`${API_URL}/categories/`, {
+        const response = await apiFetch(`${API_URL}/categories/`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

@@ -4,8 +4,13 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models import Task
 from app.schemas import TaskCreate, TaskUpdate, TaskResponse
+from app.auth import verify_api_key
 
-router = APIRouter(prefix="/tasks", tags=["Tasks"])
+router = APIRouter(
+    prefix="/tasks",
+    tags=["Tasks"],
+    dependencies=[Depends(verify_api_key)]
+)
 
 
 @router.get("/", response_model=list[TaskResponse])
